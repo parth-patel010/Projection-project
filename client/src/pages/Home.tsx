@@ -6,8 +6,7 @@ import { TornDivider } from "@/components/TornDivider";
 import { Seo } from "@/components/Seo";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import heroImg from "@assets/indian-army-artillery-squad-l39ux0l754fych6v_1770871732932.jpg";
-import textBgImg from "@assets/image_1770876278398.png";
+const heroImg = "/indian-army-artillery-squad-l39ux0l754fych6v_1770871732932.jpg";
 import { cn } from "@/lib/utils";
 
 export default function Home() {

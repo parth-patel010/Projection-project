@@ -4,7 +4,7 @@ import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useThemeMode } from "@/components/ThemeProvider";
-import logoImg from "@assets/operation-logo_1770871814589.png";
+const logoImg = "/operation-logo_1770871814589.png";
 
 export function TacticalShell(props: {
   children: React.ReactNode;
