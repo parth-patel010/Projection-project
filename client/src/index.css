@@ -1,0 +1,328 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Oxanium:wght@300;400;500;600;700;800&family=Bungee&family=Finger+Paint&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================================================
+   OPERATION SINDOOR — Tactical UI Theme
+   - Space-separated HSL variables
+   - Dark mode default; Light mode still tactical (not bright)
+   ========================================================= */
+
+:root {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, -apple-system, Segoe UI,
+    Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-display: "Bungee", "Oxanium", ui-sans-serif, system-ui;
+  --font-bungee: "Bungee", cursive;
+  --font-finger-paint: "Finger Paint", cursive;
+
+  /* Tactical Light (still muted/command-center) */
+  --background: 72 18% 93%;
+  --foreground: 120 16% 10%;
+
+  --card: 72 22% 95%;
+  --card-foreground: 120 18% 10%;
+  --card-border: 120 10% 84%;
+
+  --popover: 72 22% 95%;
+  --popover-foreground: 120 18% 10%;
+  --popover-border: 120 10% 84%;
+
+  --border: 120 10% 82%;
+  --input: 120 10% 74%;
+  --ring: 42 44% 60%; /* khaki ring */
+
+  /* Primary = military green */
+  --primary: 120 14% 22%;
+  --primary-foreground: 72 20% 97%;
+
+  /* Secondary = muted surface */
+  --secondary: 120 10% 88%;
+  --secondary-foreground: 120 18% 12%;
+
+  --muted: 120 8% 90%;
+  --muted-foreground: 120 10% 35%;
+
+  /* Accent = khaki */
+  --accent: 42 44% 60%;
+  --accent-foreground: 120 20% 10%;
+
+  /* Destructive = operation red */
+  --destructive: 0 62% 43%;
+  --destructive-foreground: 0 0% 98%;
+
+  /* Sidebar tokens (not heavily used but kept consistent) */
+  --sidebar: 120 10% 90%;
+  --sidebar-foreground: 120 18% 12%;
+  --sidebar-border: 120 10% 80%;
+  --sidebar-primary: 120 14% 22%;
+  --sidebar-primary-foreground: 72 20% 97%;
+  --sidebar-accent: 42 44% 60%;
+  --sidebar-accent-foreground: 120 20% 10%;
+  --sidebar-ring: 42 44% 60%;
+
+  /* Charts (fallback) */
+  --chart-1: 42 44% 60%;
+  --chart-2: 120 20% 35%;
+  --chart-3: 0 62% 43%;
+  --chart-4: 190 60% 40%;
+  --chart-5: 280 55% 55%;
+
+  /* Micro-texture + elevation */
+  --noise-opacity: 0.07;
+
+  /* Shadows tuned for tactical */
+  --shadow-2xs: 0px 1px 0px 0px hsl(120 20% 10% / 0.06);
+  --shadow-xs: 0px 2px 0px 0px hsl(120 20% 10% / 0.06);
+  --shadow-sm: 0px 2px 0px 0px hsl(120 20% 10% / 0.06),
+    0px 1px 2px -1px hsl(120 20% 10% / 0.12);
+  --shadow: 0px 2px 0px 0px hsl(120 20% 10% / 0.06),
+    0px 2px 10px -2px hsl(120 20% 10% / 0.18);
+  --shadow-md: 0px 2px 0px 0px hsl(120 20% 10% / 0.07),
+    0px 12px 30px -12px hsl(120 20% 10% / 0.25);
+  --shadow-lg: 0px 2px 0px 0px hsl(120 20% 10% / 0.08),
+    0px 22px 60px -22px hsl(120 20% 10% / 0.35);
+  --shadow-xl: 0px 2px 0px 0px hsl(120 20% 10% / 0.09),
+    0px 36px 90px -36px hsl(120 20% 10% / 0.44);
+
+  --radius: 0.9rem;
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+
+  /* Interaction overlays (existing elevate system relies on these) */
+  --button-outline: rgba(0, 0, 0, 0.12);
+  --badge-outline: rgba(0, 0, 0, 0.06);
+  --opaque-button-border-intensity: -8;
+  --elevate-1: rgba(0, 0, 0, 0.03);
+  --elevate-2: rgba(0, 0, 0, 0.08);
+
+  /* Computed border fallbacks used by tailwind config */
+  --sidebar-primary-border: hsl(var(--sidebar-primary));
+  --sidebar-primary-border: hsl(from hsl(var(--sidebar-primary)) h s
+        calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  --sidebar-accent-border: hsl(var(--sidebar-accent));
+  --sidebar-accent-border: hsl(from hsl(var(--sidebar-accent)) h s
+        calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  --primary-border: hsl(var(--primary));
+  --primary-border: hsl(from hsl(var(--primary)) h s
+        calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  --secondary-border: hsl(var(--secondary));
+  --secondary-border: hsl(from hsl(var(--secondary)) h s
+        calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  --muted-border: hsl(var(--muted));
+  --muted-border: hsl(from hsl(var(--muted)) h s
+        calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  --accent-border: hsl(var(--accent));
+  --accent-border: hsl(from hsl(var(--accent)) h s
+        calc(l + var(--opaque-button-border-intensity)) / alpha);
+
+  --destructive-border: hsl(var(--destructive));
+  --destructive-border: hsl(from hsl(var(--destructive)) h s
+        calc(l + var(--opaque-button-border-intensity)) / alpha);
+}
+
+.dark {
+  /* Tactical Dark (primary experience) */
+  --background: 120 16% 6%;
+  --foreground: 0 0% 96%;
+
+  --card: 120 14% 9%;
+  --card-foreground: 0 0% 96%;
+  --card-border: 120 12% 16%;
+
+  --popover: 120 14% 9%;
+  --popover-foreground: 0 0% 96%;
+  --popover-border: 120 12% 16%;
+
+  --border: 120 12% 16%;
+  --input: 120 14% 18%;
+  --ring: 42 44% 60%;
+
+  --primary: 120 18% 20%;
+  --primary-foreground: 0 0% 98%;
+
+  --secondary: 120 12% 12%;
+  --secondary-foreground: 0 0% 96%;
+
+  --muted: 120 10% 12%;
+  --muted-foreground: 120 8% 66%;
+
+  --accent: 42 44% 60%;
+  --accent-foreground: 120 18% 10%;
+
+  --destructive: 0 62% 43%;
+  --destructive-foreground: 0 0% 98%;
+
+  --sidebar: 120 14% 8%;
+  --sidebar-foreground: 0 0% 96%;
+  --sidebar-border: 120 12% 16%;
+  --sidebar-primary: 42 44% 60%;
+  --sidebar-primary-foreground: 120 20% 10%;
+  --sidebar-accent: 120 12% 12%;
+  --sidebar-accent-foreground: 0 0% 96%;
+  --sidebar-ring: 42 44% 60%;
+
+  --button-outline: rgba(255, 255, 255, 0.12);
+  --badge-outline: rgba(255, 255, 255, 0.06);
+
+  --opaque-button-border-intensity: 9;
+  --elevate-1: rgba(255, 255, 255, 0.045);
+  --elevate-2: rgba(255, 255, 255, 0.09);
+}
+
+/* Base */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  html:not(.dark) {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    text-rendering: geometricPrecision;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tactical-grid {
+    background-image: radial-gradient(
+        circle at 1px 1px,
+        hsl(var(--foreground) / 0.09) 1px,
+        transparent 1.5px
+      ),
+      linear-gradient(
+        to right,
+        hsl(var(--foreground) / 0.045),
+        transparent 55%
+      );
+    background-size: 22px 22px, 100% 100%;
+    background-position: -4px -4px, 0 0;
+  }
+
+  .glass-panel {
+    background: linear-gradient(
+      180deg,
+      hsl(var(--card) / 0.66),
+      hsl(var(--card) / 0.38)
+    );
+    border: 1px solid hsl(var(--border) / 0.65);
+    box-shadow: var(--shadow-lg);
+    backdrop-filter: blur(10px);
+  }
+
+  .text-glow-khaki {
+    text-shadow: 0 0 24px hsl(var(--accent) / 0.22);
+  }
+
+  .text-glow-red {
+    text-shadow: 0 0 24px hsl(var(--destructive) / 0.22);
+  }
+
+  .ring-khaki {
+    box-shadow: 0 0 0 1px hsl(var(--accent) / 0.35),
+      0 0 0 6px hsl(var(--accent) / 0.08);
+  }
+
+  .noise-overlay {
+    position: relative;
+  }
+  .noise-overlay::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    opacity: var(--noise-opacity);
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
+  }
+
+  @keyframes riseIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+      filter: blur(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0px);
+      filter: blur(0px);
+    }
+  }
+
+  .animate-rise-in {
+    animation: riseIn 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  @keyframes sweep {
+    0% {
+      transform: translateX(-120%) skewX(-18deg);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(120%) skewX(-18deg);
+      opacity: 0;
+    }
+  }
+
+  .scan-sweep::after {
+    content: "";
+    position: absolute;
+    inset: -30%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--accent) / 0.13),
+      transparent
+    );
+    animation: sweep 6.5s linear infinite;
+    pointer-events: none;
+  }
+
+  /* Hide ugly search cancel button in Chrome */
+  input[type="search"]::-webkit-search-cancel-button {
+    @apply hidden;
+  }
+
+  /* Placeholder for contentEditable div */
+  [contenteditable][data-placeholder]:empty::before {
+    content: attr(data-placeholder);
+    color: hsl(var(--muted-foreground));
+    pointer-events: none;
+  }
+
+  .finger-paint {
+    font-family: var(--font-finger-paint);
+  }
+}
